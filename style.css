@@ -1,0 +1,408 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.28), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(139, 92, 246, 0.30), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(37, 99, 235, 0.28), transparent 40%),
+        linear-gradient(135deg, #061735, #102d61 45%, #1c2c63 75%, #071b3d);
+
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Soft glowing background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(59, 130, 246, 0.13),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 10%,
+            rgba(168, 85, 247, 0.14),
+            transparent 25%
+        );
+
+    z-index: -1;
+}
+
+/* =========================
+   WEATHER FORM
+========================= */
+
+.weatherForm {
+    width: min(900px, 90%);
+    margin: 45px auto 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+/* Search box */
+
+.cityInput {
+    flex: 1;
+    max-width: 650px;
+
+    padding: 18px 24px;
+
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    color: white;
+
+    background: rgba(255, 255, 255, 0.10);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+
+    outline: none;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.20),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+
+    transition: 0.3s ease;
+}
+
+.cityInput::placeholder {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.cityInput:focus {
+    border-color: rgba(96, 165, 250, 0.9);
+
+    box-shadow:
+        0 0 0 4px rgba(59, 130, 246, 0.15),
+        0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button[type="submit"] {
+    padding: 18px 30px;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+
+    color: white;
+
+    border: none;
+    border-radius: 18px;
+
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #38bdf8,
+        #6366f1,
+        #8b5cf6
+    );
+
+    box-shadow:
+        0 10px 25px rgba(79, 70, 229, 0.35);
+
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(99, 102, 241, 0.45);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+/* =========================
+   WEATHER CARD
+========================= */
+
+.card {
+    width: min(900px, 90%);
+    min-height: 500px;
+
+    margin: 0 auto 50px;
+    padding: 45px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59, 130, 246, 0.32),
+            rgba(99, 102, 241, 0.22),
+            rgba(168, 85, 247, 0.22)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.20);
+
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+    animation: cardAppear 0.7s ease;
+}
+
+/* Decorative glow inside card */
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    top: -180px;
+    right: -120px;
+
+    background: rgba(168, 85, 247, 0.25);
+
+    filter: blur(70px);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    bottom: -180px;
+    left: -100px;
+
+    background: rgba(56, 189, 248, 0.20);
+
+    filter: blur(70px);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+/* =========================
+   CITY
+========================= */
+
+.cityDisplay {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+
+    margin: 0 0 15px;
+
+    color: white;
+
+    letter-spacing: -1px;
+
+    text-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   TEMPERATURE
+========================= */
+
+.tempDisplay {
+    position: relative;
+    z-index: 2;
+
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 800;
+
+    margin: 5px 0 15px;
+
+    color: white;
+
+    letter-spacing: -4px;
+
+    text-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   HUMIDITY
+========================= */
+
+.humidityDisplay {
+    position: relative;
+    z-index: 2;
+
+    font-size: 1.2rem;
+    font-weight: 600;
+
+    margin: 8px 0;
+
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* =========================
+   DESCRIPTION
+========================= */
+
+.descDisplay {
+    position: relative;
+    z-index: 2;
+
+    font-size: 1.45rem;
+    font-weight: 600;
+
+    margin: 8px 0 20px;
+
+    color: #e0f2fe;
+
+    text-transform: capitalize;
+}
+
+/* =========================
+   WEATHER EMOJI
+========================= */
+
+.weatherEmoji {
+    position: relative;
+    z-index: 2;
+
+    margin: 10px 0;
+
+    font-size: clamp(5rem, 12vw, 8rem);
+
+    filter:
+        drop-shadow(0 15px 20px rgba(0, 0, 0, 0.25));
+
+    animation: floatingWeather 3s ease-in-out infinite;
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.errorDisplay {
+    width: 100%;
+
+    padding: 20px;
+
+    text-align: center;
+
+    font-size: 1.3rem;
+    font-weight: 600;
+
+    color: #fecaca;
+
+    background: rgba(239, 68, 68, 0.15);
+
+    border: 1px solid rgba(248, 113, 113, 0.3);
+
+    border-radius: 15px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatingWeather {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .weatherForm {
+        width: 92%;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .cityInput {
+        width: 100%;
+        max-width: none;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+    }
+
+    .card {
+        width: 92%;
+        padding: 35px 20px;
+        min-height: 450px;
+        border-radius: 25px;
+    }
+
+    .cityDisplay {
+        font-size: 3rem;
+    }
+
+    .tempDisplay {
+        font-size: 5rem;
+    }
+
+    .weatherEmoji {
+        font-size: 6rem;
+    }
+}
