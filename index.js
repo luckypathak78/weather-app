@@ -26,7 +26,7 @@ weatherForm.addEventListener("submit", async event => {
 async function getweatherData(city) {
 
     // Your backend instead of OpenWeather directly
-    const apiurl = `http://localhost:3000/weather?city=${encodeURIComponent(city)}`;
+    const apiurl = `https://weather-app-ctcf.onrender.com/weather?city=${encodeURIComponent(city)}`;
 
     const response = await fetch(apiurl);
 
